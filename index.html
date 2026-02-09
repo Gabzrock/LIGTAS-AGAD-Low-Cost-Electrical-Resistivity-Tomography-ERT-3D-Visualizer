@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>LIGTAS-AGAD Arduino ERT Systems software v8.7</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIGTAS-AGAD Electrical Resistivity Tomography 3D Visualizer</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+</head>
+<body>
+
+<header>
+    <div class="brand-container">
+        <img src="https://raw.githubusercontent.com/Gabzrock/LIGTASkanaba/refs/heads/main/LIGTAS-AGAD%202026%20official%20logo.png" 
+             alt="LIGTAS-AGAD Logo" 
+             class="logo-img">
+        <div>
+            <h1>LIGTAS-AGAD | Low-Cost Electrical Resistivity Tomography (ERT) 3D Visualizer</h1>
+            <span class="version">System V8.7 Compatible | Schlumberger Array | Developed by Gabzrock.io</span>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+        <button class="print-btn" onclick="printReport()">&#128426; Print / Save PDF</button>
+        <button class="secondary" onclick="loadSample()">Load Sample Data</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="controls">
+        <div class="help-text">
+            <strong>Data Format Needed:</strong><br>
+            Paste CSV data with columns:<br>
+            <code>Center(m), Spacing(L), Resistivity</code><br>
+            <em>OR</em><br>
+            <code>Step, L, Rho, S1, S2</code>
+        </div>
+
+        <div>
+            <label>Data Input (CSV)</label>
+            <textarea id="csvInput" placeholder="Paste your CSV data here..."></textarea>
+        </div>
+
+        <div>
+            <label>Configuration</label>
+            <div style="margin-bottom:10px">
+                <input type="checkbox" id="invertDepth" checked> Invert Depth Axis
+            </div>
+            <button onclick="processAndPlot()">Update 3D Model</button>
+        </div>
+
+        <div id="stats" class="help-text" style="display:none;">
+            <strong>Statistics:</strong><br>
+            Points: <span id="stat-count">0</span><br>
+            Max Rho: <span id="stat-max">0</span> &Omega;m<br>
+            Min Rho: <span id="stat-min">0</span> &Omega;m
+        </div>
+    </div>
+
+    <div class="viewer">
+        <div id="plot-area"></div>
+    </div>
+</div>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
